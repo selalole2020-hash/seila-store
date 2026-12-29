@@ -209,8 +209,7 @@
       <span>شحن مجاني داخل الرياض فوق <strong class="tabular-nums">300 ر.س</strong></span>
       <span class="opacity-50 hidden sm:inline">•</span>
       <span>ولأحياء شرق الرياض فوق <strong class="tabular-nums">150 ر.س</strong></span>
-      <span class="opacity-50 hidden sm:inline">•</span>
-      <span>خصم 10% بكود <strong class="font-mono tracking-wider px-1.5 py-0.5 rounded bg-black/20">SEILA10</strong></span>
+
     </div>
   </div>
 
@@ -602,8 +601,8 @@
                   </svg>
                 </div>
                 <div>
-                  <p class="text-xs text-[var(--muted-foreground)]">أوقات خدمة العملاء</p>
-                  <p class="text-sm font-semibold text-[var(--foreground)]">يومياً من 9 صباحاً حتى 10 مساءً</p>
+                  <p class="text-xs text-[var(--muted-foreground)]">أوقات عمل المحل</p>
+                  <p id="contact-hours-display" class="text-sm font-semibold text-[var(--foreground)]">يومياً من 12:00 ظهراً إلى 00:00 منتصف الليل</p>
                 </div>
               </div>
             </div>
@@ -696,6 +695,9 @@
             <p>
               الموقع: <a id="footer-maps-display" href="https://maps.app.goo.gl/hnRZCK38QrLiyaUz8?g_st=ac" target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--foreground)] hover:underline">عرض المتجر على خرائط قوقل ←</a>
             </p>
+            <p>
+              أوقات العمل: <span id="footer-hours-display" class="text-[var(--foreground)] font-medium">يومياً من 12:00 ظهراً إلى 00:00 منتصف الليل</span>
+            </p>
           </div>
           <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-medium text-[var(--muted-foreground)]">
             <span class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)]">مدى</span>
@@ -773,14 +775,6 @@
 
       <!-- Cart Summary Footer -->
       <div id="cart-footer" class="hidden p-5 border-t border-[var(--border)] bg-[var(--background)]/60 space-y-3.5">
-        <!-- Promo Code -->
-        <form id="promo-form" class="flex gap-2">
-          <input id="promo-input" type="text" placeholder="كود الخصم (مثال: SEILA10)" dir="ltr"
-            class="flex-1 h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs text-right uppercase focus:outline-none focus:border-[#9E2C16]" />
-          <button type="submit" class="px-4 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] text-xs font-semibold">تطبيق</button>
-        </form>
-        <div id="promo-status" class="hidden text-xs"></div>
-
         <div class="space-y-1.5 text-xs tabular-nums">
           <div class="flex justify-between text-[var(--muted-foreground)]">
             <span>المجموع الفرعي</span>
@@ -1248,14 +1242,12 @@
       logoUrl: "./assets/logo_full.png",  // الشعار الرسمي للمتجر
       logoMarkUrl: "./assets/logo_mark.png",  // أيقونة الشعار الرسمي للمنتجات
       mapsUrl: "https://maps.app.goo.gl/hnRZCK38QrLiyaUz8?g_st=ac",  // موقع المتجر على خرائط قوقل
+      workingHours: "يومياً من 12:00 ظهراً إلى 00:00 منتصف الليل",  // أوقات عمل المحل
       currency: "ر.س",
       shippingFee: 22,
       freeShippingThreshold: 300, // داخل الرياض
       freeShippingEastRiyadh: 150, // أحياء شرق الرياض
-      promoCodes: {
-        SEILA10: { rate: 0.10, label: "خصم 10% (SEILA10)" },
-        SILA10: { rate: 0.10, label: "خصم 10% (SILA10)" }
-      }
+      promoCodes: {}
     };
 
     // تصنيفات المتجر
@@ -2270,7 +2262,7 @@
 
     // بيانات محلية للوحة التحكم (تُحفظ في localStorage)
     const STORAGE_KEYS = {
-      config: "seila_config_v2",
+      config: "seila_config_v3",
       products: "seila_products_v2",
       orders: "seila_orders_v1",
       messages: "seila_messages_v1",
@@ -2460,6 +2452,10 @@
       ["floating-whatsapp", "contact-whatsapp-btn"].forEach(id => {
         const a = document.getElementById(id);
         if (a) a.href = `https://wa.me/${waDigits}?text=${greet}`;
+      });
+      ["contact-hours-display", "footer-hours-display"].forEach(id => {
+        const hEl = document.getElementById(id);
+        if (hEl && STORE_CONFIG.workingHours) hEl.textContent = STORE_CONFIG.workingHours;
       });
       ["contact-maps-btn", "footer-maps-display"].forEach(id => {
         const mEl = document.getElementById(id);
@@ -3093,23 +3089,7 @@
 
       // (باقة التراث مربوطة الآن بطلب واتساب مباشر)
 
-      // كود الخصم
-      document.getElementById("promo-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const code = document.getElementById("promo-input").value.trim().toUpperCase();
-        const status = document.getElementById("promo-status");
-        status.classList.remove("hidden");
-        if (STORE_CONFIG.promoCodes[code]) {
-          state.promoCode = code;
-          status.style.color = "var(--sila-sage)";
-          status.textContent = `تم تطبيق الكود بنجاح: ${STORE_CONFIG.promoCodes[code].label}`;
-        } else {
-          state.promoCode = null;
-          status.style.color = "var(--sila-crimson)";
-          status.textContent = "كود الخصم غير صالح. جرّب SEILA10";
-        }
-        renderCart();
-      });
+      // تم إزالة كود الخصم من السلة بناءً على طلب المتجر
 
       // فتح إتمام الطلب
       document.getElementById("btn-open-checkout").addEventListener("click", () => {
@@ -3806,7 +3786,7 @@
       el.innerHTML = `
         <div>
           <h2 class="text-xl font-bold text-[var(--foreground)]">أكواد الخصم</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">أنشئ أكواد خصم جديدة تعمل مباشرةً في سلة التسوق.</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">لا توجد أكواد خصم مفعّلة حالياً في واجهة العملاء.</p>
         </div>
 
         <form id="adm-add-promo-form" class="p-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
@@ -3944,6 +3924,10 @@
               <input id="st-ship-east" type="number" min="0" value="${STORE_CONFIG.freeShippingEastRiyadh ?? 150}" class="admin-input w-full h-10 px-3 rounded-xl text-sm tabular-nums" />
             </div>
             <div class="space-y-1 sm:col-span-2">
+              <label class="text-xs font-medium">أوقات عمل المحل</label>
+              <input id="st-hours" type="text" value="${escapeHtml(STORE_CONFIG.workingHours || "")}" placeholder="يومياً من 12:00 إلى 00:00" class="admin-input w-full h-10 px-3 rounded-xl text-sm" />
+            </div>
+            <div class="space-y-1 sm:col-span-2">
               <label class="text-xs font-medium">رابط موقع المتجر على خرائط قوقل (Google Maps)</label>
               <input id="st-maps" type="url" dir="ltr" value="${escapeHtml(STORE_CONFIG.mapsUrl || "")}" placeholder="https://maps.app.goo.gl/..." class="admin-input w-full h-10 px-3 rounded-xl text-sm text-right" />
             </div>
@@ -4009,6 +3993,7 @@
         STORE_CONFIG.shippingFee = Math.max(0, Number(document.getElementById("st-ship-fee").value) || 0);
         STORE_CONFIG.freeShippingThreshold = Math.max(0, Number(document.getElementById("st-ship-free").value) || 0);
         STORE_CONFIG.freeShippingEastRiyadh = Math.max(0, Number(document.getElementById("st-ship-east").value) || 0);
+        STORE_CONFIG.workingHours = document.getElementById("st-hours").value.trim();
         STORE_CONFIG.mapsUrl = document.getElementById("st-maps").value.trim();
         STORE_CONFIG.announcementText = document.getElementById("st-ann").value.trim();
         saveConfig();

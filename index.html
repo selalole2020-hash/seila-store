@@ -237,7 +237,6 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--muted-foreground)]" aria-label="التنقل الرئيسي">
         <a href="#home" class="hover:text-[var(--foreground)] transition-colors">الرئيسية</a>
         <a href="#products" class="hover:text-[var(--foreground)] transition-colors">المنتجات</a>
-        <a href="#bundles" class="hover:text-[var(--foreground)] transition-colors">باقات التراث</a>
         <a href="#story" class="hover:text-[var(--foreground)] transition-colors">قصتنا</a>
         <a href="#contact" class="hover:text-[var(--foreground)] transition-colors">تواصل معنا</a>
       </nav>
@@ -295,7 +294,6 @@
     <div id="mobile-menu-panel" class="hidden md:hidden border-t border-[var(--border)] bg-[var(--card)] px-4 py-3 space-y-1 text-sm font-medium">
       <a href="#home" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-[var(--content)]">الرئيسية</a>
       <a href="#products" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-[var(--content)]">المنتجات</a>
-      <a href="#bundles" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-[var(--content)]">باقات التراث</a>
       <a href="#story" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-[var(--content)]">قصتنا</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg hover:bg-[var(--content)]">تواصل معنا</a>
       <button id="btn-open-admin-mobile" type="button" class="w-full text-right block px-3 py-2 rounded-lg hover:bg-[var(--content)] font-semibold" style="color: var(--sila-crimson);">لوحة التحكم (الإدارة)</button>
@@ -327,8 +325,8 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
               </a>
-              <a href="#bundles" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border border-white/35 bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors">
-                باقة التراث الفاخرة
+              <a href="https://wa.me/966544137710?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%B3%D9%8A%D9%84%D8%A7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium border border-white/35 bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors">
+                تواصل عبر واتساب
               </a>
             </div>
           </div>
@@ -439,43 +437,6 @@
 
     <div class="nubian-divider"></div>
 
-    <!-- Featured Bundle Spotlight -->
-    <section id="bundles" class="bg-[var(--content)]/60 border-b border-[var(--border)]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div class="rounded-3xl overflow-hidden bg-[var(--card)] border border-[var(--border)] grid grid-cols-1 lg:grid-cols-2">
-          <div class="relative aspect-[4/3] lg:aspect-auto min-h-[300px] overflow-hidden">
-            <img src="./assets/bundle.jpg" alt="باقة التراث السوداني الفاخرة من سيلا" class="w-full h-full object-cover" />
-            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold badge-crimson shadow-md">وفر 40 ر.س</span>
-          </div>
-
-          <div class="p-7 sm:p-10 lg:p-12 flex flex-col justify-center space-y-5">
-            <p class="text-xs font-semibold tracking-wide" style="color: var(--sila-gold);">هدية الضيافة والأصالة</p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-[var(--foreground)] leading-snug">باقة التراث السوداني الفاخرة</h2>
-            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-              تشكيلة متكاملة تجمع رموز الضيافة السودانية في صندوق أنيق جاهز للإهداء: كركديه كردفان فاخر، صمغ عربي هشاب نقي، زيت سمسم معصور على البارد، جبنة فخارية يدوية، وتمور بركاوي موسمية.
-            </p>
-
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[var(--foreground)] pt-1">
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#C78F1F]"></span>كركديه كردفان (250 جم)</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#C78F1F]"></span>صمغ عربي هشاب (250 جم)</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#C78F1F]"></span>زيت سمسم طبيعي (500 مل)</li>
-              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#C78F1F]"></span>جبنة فخارية + تمور بركاوي</li>
-            </ul>
-
-            <div class="flex flex-wrap items-center gap-4 pt-3 border-t border-[var(--border)]">
-              <div class="flex items-baseline gap-2.5 tabular-nums">
-                <span class="text-2xl sm:text-3xl font-bold text-[var(--foreground)]">189 ر.س</span>
-                <span class="text-sm text-[var(--muted-foreground)] line-through">229 ر.س</span>
-              </div>
-              <a href="https://wa.me/966544137710?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AB%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener noreferrer"
-                class="flex-1 sm:flex-none text-center px-7 py-3 rounded-xl btn-sila text-sm font-semibold">
-                اطلب الباقة عبر واتساب
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Brand Story Section -->
     <section id="story" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
@@ -665,7 +626,6 @@
           <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
             <li><a href="#home" class="hover:text-[var(--foreground)]">الرئيسية</a></li>
             <li><a href="#products" class="hover:text-[var(--foreground)]">جميع المنتجات</a></li>
-            <li><a href="#bundles" class="hover:text-[var(--foreground)]">باقة التراث الفاخرة</a></li>
             <li><a href="#story" class="hover:text-[var(--foreground)]">قصتنا</a></li>
           </ul>
         </div>
@@ -2341,12 +2301,13 @@
           payment: "مدى / بطاقة بنكية",
           status: "shipped",
           isDemo: true,
-          subtotal: 189,
+          subtotal: 140,
           discount: 0,
           shipping: 22,
-          total: 211,
+          total: 162,
           items: [
-            { name: "باقة التراث السوداني الفاخرة", variantLabel: "الباقة المتكاملة (5 قطع)", qty: 1, unitPrice: 189 }
+            { name: "تياب توتل", variantLabel: "حبة / عبوة قياسية", qty: 1, unitPrice: 90 },
+            { name: "بن حب", variantLabel: "حبة / عبوة قياسية", qty: 1, unitPrice: 50 }
           ]
         }
       ];
@@ -3087,7 +3048,6 @@
         });
       });
 
-      // (باقة التراث مربوطة الآن بطلب واتساب مباشر)
 
       // تم إزالة كود الخصم من السلة بناءً على طلب المتجر
 
